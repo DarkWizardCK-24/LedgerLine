@@ -42,7 +42,7 @@ function AfterImport({ ids, label }: { ids: string[]; label: string }) {
   return (
     <Card className="space-y-3 border-brand/40 p-4">
       <p className="flex items-center gap-2 font-semibold text-brand-strong"><CheckCircle2 className="size-5" /> {ids.length} {label} saved as drafts</p>
-      <p className="text-sm text-muted">Drafts don't change any report yet. Look them over, then post them all at once or one by one.</p>
+      <p className="text-sm text-muted">Drafts don&apos;t change any report yet. Look them over, then post them all at once or one by one.</p>
       {done === null ? <div className="grid grid-cols-2 gap-3"><Link href="/journal?status=draft"><Button variant="secondary" className="w-full">Review drafts</Button></Link><Button loading={busy} onClick={postAll}>Post all {ids.length}</Button></div>
         : <p className="text-sm font-semibold text-income">{done} posted. <Link href="/journal" className="underline">Open the journal</Link></p>}
     </Card>
@@ -99,7 +99,7 @@ function PlatformImporter({ source }: { source: "lensly" | "ledgerly" }) {
       {sel && (pv.isLoading ? <Skeleton className="h-48" /> : pv.error ? <ErrorState message={(pv.error as Error).message} /> : pv.data && (
         <Card className="space-y-4 p-4">
           <h2 className="font-display text-lg font-semibold">Where should it go?</h2>
-          {mismatch && <p role="alert" className="flex gap-2 rounded-2xl bg-expense-soft p-3 text-sm text-expense"><TriangleAlert className="size-5 shrink-0" /> This source is in {pv.data.currency} but your organization uses {cur}, so it can't be imported.</p>}
+          {mismatch && <p role="alert" className="flex gap-2 rounded-2xl bg-expense-soft p-3 text-sm text-expense"><TriangleAlert className="size-5 shrink-0" /> This source is in {pv.data.currency} but your organization uses {cur}, so it can&apos;t be imported.</p>}
           <Field label="Bank or cash account">{(id) => <Select id={id} value={bankId} onChange={(e) => setBank(e.target.value)}>{moneyAccts.map((a) => <option key={a.id} value={a.id}>{a.account_name}</option>)}</Select>}</Field>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Other money in goes to">{(id) => <Select id={id} value={incId} onChange={(e) => setInc(e.target.value)}>{byType("revenue").map((a) => <option key={a.id} value={a.id}>{a.account_name}</option>)}</Select>}</Field>

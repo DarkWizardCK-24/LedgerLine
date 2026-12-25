@@ -47,7 +47,7 @@ export function CashFlowView() {
       <div className="mt-4 space-y-4">
         {q.error ? <ErrorState message={(q.error as Error).message} retry={() => q.refetch()} /> : q.isLoading || !d ? <Skeleton className="h-48" /> : (
           <>
-            <p className="text-sm text-muted">Where your cash and bank balances actually came from and went to. <Hint label="how to read this">Operating is day-to-day business (sales, bills, salaries). Investing is buying or selling equipment. Financing is loans and the owner's own money. Moving money between your own bank and cash accounts is not shown, because nothing was gained or lost.</Hint></p>
+            <p className="text-sm text-muted">Where your cash and bank balances actually came from and went to. <Hint label="how to read this">Operating is day-to-day business (sales, bills, salaries). Investing is buying or selling equipment. Financing is loans and the owner&apos;s own money. Moving money between your own bank and cash accounts is not shown, because nothing was gained or lost.</Hint></p>
             <Card className="flex items-baseline justify-between p-4"><span className="font-semibold">Cash at the start</span><span className="num text-lg font-bold">{money(d.opening_cash, cur, dp)}</span></Card>
             <FlowSection s={d.operating} cur={cur} dp={dp} /><FlowSection s={d.investing} cur={cur} dp={dp} /><FlowSection s={d.financing} cur={cur} dp={dp} />
             <div className="bg-brand-gradient rounded-3xl p-5 text-white"><p className="text-sm font-semibold text-white/80">{Number(d.net_change) < 0 ? "Cash went down by" : "Cash went up by"}</p>

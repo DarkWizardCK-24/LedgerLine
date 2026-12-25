@@ -29,7 +29,7 @@ export function QuickForm({ initialKind = "money_out", onDone, compact }: { init
   const dp = org!.decimal_places, cur = org!.base_currency;
   const qc = useQueryClient();
   const toast = useToast();
-  const { accounts, money: moneyAccts, byType } = useAccounts();
+  const { money: moneyAccts, byType } = useAccounts();
   const upload = useUploadReceipts();
   const templates = useOrgQuery<Template[]>(["templates-quick"], "/templates", { recurring: "false" });
   const recent = useOrgQuery<RecentSimple[]>(["recent-simple"], "/accounting/recent-simple", { limit: "5" });
